@@ -1,0 +1,77 @@
+# Dataset contents: keep directories traversable for .gitkeep.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+
+# Model artifacts and generated training runs.
+/models/**
+!/models/**/
+!/models/**/.gitkeep
+/runs/**
+!/runs/**/
+!/runs/**/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.tflite
+*.weights
+
+# Generated prediction exports; curated report figures go in reports/figures/.
+/results/predictions/**
+!/results/predictions/**/
+!/results/predictions/**/.gitkeep
+
+# Large experiment artifacts. Keep tables, source, configs, and report figures.
+/results/**/*.npy
+/results/**/*.npz
+/results/**/*.pkl
+/results/**/*.pickle
+/results/**/*.parquet
+/results/**/*.h5
+/results/**/*.hdf5
+/results/**/*.mp4
+/results/**/*.avi
+/results/**/*.zip
+/results/**/*.tar
+/results/**/*.tar.gz
+
+# Python caches and build products.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments and notebook checkpoints.
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+
+# Local environment variables and secrets.
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Temporary files and operating system metadata.
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+
+# Preserve empty-directory placeholders wherever their parent is traversable.
+!.gitkeep
