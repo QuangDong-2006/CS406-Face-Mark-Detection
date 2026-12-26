@@ -12,10 +12,10 @@ Mặc định chỉ theo dõi trạng thái và log. Output giữ trên Kaggle. 
 
 ```powershell
 python scripts/run_kaggle.py --notebook scripts/smoke/cpu_smoke.ipynb
-python scripts/run_kaggle.py --notebook notebooks/01_data_preparation.ipynb --dry-run
-python scripts/run_kaggle.py --notebook notebooks/01_data_preparation.ipynb
-python scripts/run_kaggle.py --notebook notebooks/01_data_preparation.ipynb --status
-python scripts/run_kaggle.py --notebook notebooks/01_data_preparation.ipynb --resume
+python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb --dry-run
+python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb
+python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb --status
+python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb --resume
 ```
 
 Mỗi lệnh chạy mới tạo phiên bản riêng trên Kaggle. Chỉ chạy dòng cần dùng. Với --dry-run, script kiểm tra schema, kernel Python, cú pháp và liệt kê import, không gửi notebook. Cần đối chiếu package với môi trường Kaggle, đặc biệt khi thêm thư viện mới. CLI kiểm tra quyền truy cập nguồn trước push. Notebook chỉ có Markdown sẽ bị chặn. Script hỗ trợ code Python thuần, chưa xử lý magic hoặc lệnh shell trong cell.

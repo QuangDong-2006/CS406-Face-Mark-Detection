@@ -1,9 +1,9 @@
 # Face Mask Detection Using YOLO26
 
 ## Project Overview
-This Computer Vision project will detect faces in images and classify each detected face into one of two face mask categories. The planned work includes dataset assessment, YOLO26s training, evaluation, error analysis, inference on new images, a Streamlit prototype, and a 5–10-page scientific report.
+This Computer Vision project will detect faces in images and classify each detected face into one of two face mask categories. The planned work includes dataset assessment, YOLO26s training, evaluation, error analysis, inference on new images, a Streamlit prototype, and a 5â€“10-page scientific report.
 
-The dataset is already available. Its quality, annotation schema, label vocabulary, class IDs, and split structure have not been verified. Dataset source, license, and validated image count: **TBD**.
+The dataset was audited and exported to YOLO on Kaggle. Source and license metadata remain **TBD**.
 
 ## Problem Statement
 Given an image, locate relevant faces with bounding boxes and assign a target class to each detection. Assess localization and classification performance using a reproducible protocol that prevents data leakage.
@@ -17,7 +17,7 @@ Given an image, locate relevant faces with bounding boxes and assign a target cl
 Inspection found mask_weared_incorrect. The user approved excluding all 97 images containing it and correcting 10 reviewed right-boundary boxes in derived annotations. The original data stays unchanged.
 
 ## Proposed Model
-The proposed main model is **YOLO26s**. Framework compatibility, pretrained weight identifier, library versions, GPU/CUDA environment, input resolution, and hyperparameters: **TBD**. No model has been downloaded or trained.
+The proposed main model is **YOLO26s**. The selected run used Ultralytics 8.4.40, Tesla T4, image size 640, seed 42 and the documented training configuration. The final checkpoint is recorded by SHA-256 in the report.
 
 ## Project Structure
 The existing repository directory is the project root. No nested project directory is needed.
@@ -44,7 +44,7 @@ CS406-Face-Mark-Detection/
 |   `-- trained/
 |       `-- .gitkeep
 |-- notebooks/
-|   |-- 01_data_preparation.ipynb
+|   |-- 01_data_preparation_v2.ipynb
 |   |-- 02_training_and_experiments.ipynb
 |   `-- 03_final_evaluation_and_inference.ipynb
 |-- reports/
@@ -108,25 +108,25 @@ Planned metrics are precision, recall, F1-score, mAP@0.5, mAP@0.5:0.95, per-clas
 
 | Notebook | Scope | Implementation status |
 | --- | --- | --- |
-| `01_data_preparation.ipynb` | Inspection, cleaning, EDA, YOLO dataset preparation | Complete Kaggle preparation code; audit first, cleaning/EDA/export require reviewed decisions |
-| `02_training_and_experiments.ipynb` | Baseline, validation, error analysis, experiments, model selection | Markdown outline only |
-| `03_final_evaluation_and_inference.ipynb` | Frozen-model test evaluation and inference on new images | Markdown outline only |
+| `01_data_preparation_v2.ipynb` | Inspection, cleaning, EDA, YOLO dataset preparation | Complete Kaggle preparation code; audit first, cleaning/EDA/export require reviewed decisions |
+| `02_training_and_experiments.ipynb` | Baseline, validation, error analysis, experiments, model selection | Kaggle run ho?n t?t; baseline ???c ch?n b?ng validation |
+| `03_final_evaluation_and_inference.ipynb` | Frozen-model test evaluation and inference on new images | Kaggle run ho?n t?t; test v? inference ?? ???c ?o |
 
-Validation evaluation from the old notebook 06 belongs to notebook 02; final test evaluation belongs to notebook 03. Notebook 01 now contains the complete preparation workflow requested for Kaggle, including its reusable helper source so the `.ipynb` can be uploaded alone. Dataset statistics, annotation schema, class IDs and official split policy remain **TBD** pending actual outputs. No real dataset was processed and no notebook was executed during this implementation.
+Validation evaluation from the old notebook 06 belongs to notebook 02; final test evaluation belongs to notebook 03. Notebook 01 now contains the complete preparation workflow requested for Kaggle, including its reusable helper source so the `.ipynb` can be uploaded alone. Dataset statistics, annotation schema, class IDs and the frozen split are documented from Kaggle version 5. NB02 and NB03 also have completed private Kaggle runs with recorded metrics. Source/license metadata remains **TBD**.
 
 ## Running Notebook 01 on Kaggle
 
-1. Import `notebooks/01_data_preparation.ipynb` into Kaggle and attach `qgdong/maskfacedataset` through Add Input. Original source, license and dataset version remain **TBD**. CPU is enough; this notebook contains no installation, download or training commands.
-2. Run sections 1–4 for the full audit. The notebook supports VOC-style XML after schema checks; it reports unsupported formats instead of guessing class IDs. If automatic path detection fails, set `DATASET_DIR` using the actual Input path.
+1. Import `notebooks/01_data_preparation_v2.ipynb` into Kaggle and attach `qgdong/maskfacedataset` through Add Input. Original source, license and dataset version remain **TBD**. CPU is enough; this notebook contains no installation, download or training commands.
+2. Run sections 1â€“4 for the full audit. The notebook supports VOC-style XML after schema checks; it reports unsupported formats instead of guessing class IDs. If automatic path detection fails, set `DATASET_DIR` using the actual Input path.
 3. Review `audit/summary.json`, label records, issues and duplicate candidates. Section 5 requires explicit class mapping, coordinate convention, approved cleaning choices and split policy. Unknown labels must be reported and their handling agreed before configuring exclusion. Excluding such data removes whole images, not only their unknown objects.
 4. Choose verified existing splits, an explicit split manifest, or a newly approved group split. No ratios or new split are selected automatically. Manifest CSV columns are `image_path,split` for all audited images, including exclusions; an optional source-group CSV has `image_path,group_id`. Paths are relative to the attached dataset root.
-5. Run sections 5–9 after reviewing the decisions. EDA and ground-truth previews use the confirmed **train** subset only. Unresolved decisions produce an `audit_only` handoff with blockers; they never produce a successful dataset status.
+5. Run sections 5â€“9 after reviewing the decisions. EDA and ground-truth previews use the confirmed **train** subset only. Unresolved decisions produce an `audit_only` handoff with blockers; they never produce a successful dataset status.
 6. Successful export writes `dataset/images/{train,val,test}`, matching `dataset/labels/...`, `dataset/data.yaml`, manifests, cleaning logs and validation summaries under a fresh `results/data_preparation/<run_id>/` in the Kaggle working directory. Source files stay unchanged.
 7. Save the Kaggle Notebook version with outputs, then attach that output in notebook 02 and locate `dataset/data.yaml` in the selected run. The YAML omits `path` and uses paths relative to its own directory. Keep the YAML and dataset together when relocating.
 
 Hash and near-duplicate checks cannot prove independence of all subjects, videos or acquisition sessions. Review candidate groups and provide known source groups; the notebook records this limitation. Creating or replacing splits requires explicit approval and seed 42. Files are written exclusively: a changed preparation decision after export requires a fresh run rather than overwriting artifacts.
 
-The canonical reusable functions live in `src/data/preparation.py`; the same source is embedded in notebook 01 for a single-file Kaggle upload. Helper changes must be synchronized with that embedded cell. Notebook 02 and 03 remain outlines.
+The canonical reusable functions live in `src/data/preparation.py`; the same source is embedded in notebook 01 for a single-file Kaggle upload. Helper changes must be synchronized with that embedded cell. NB02 and NB03 have completed Kaggle runs documented in `reports/report_draft.md`.
 
 ## Validation
 
@@ -166,4 +166,4 @@ so independence of all subjects/sources is not proven. IDs are with_mask=0 and w
 VOC one-based inclusive coordinates are the documented interpretation. EDA used train only.
 Decisions and the frozen manifests are embedded in notebook 01 and configs/data_preparation_decisions.json.
 Reports and figures are under runs/kaggle/01_data_preparation/20261220T121938161864Z/.
-The current result supersedes earlier staged-work instructions. Notebook 02 and 03 are still outlines.
+The current result supersedes earlier staged-work instructions. NB02 and NB03 have completed Kaggle runs, with metrics recorded in the report draft.

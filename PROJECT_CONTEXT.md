@@ -39,7 +39,7 @@ YOLO26s là mô hình chính do người dùng đề xuất. Phiên bản thư v
 10. Xây dựng prototype và hoàn thiện báo cáo.
 
 Theo yêu cầu mới, chín notebook đã được tổ chức lại thành ba file:
-- `notebooks/01_data_preparation.ipynb`: inspection, cleaning, EDA và chuẩn bị YOLO.
+- `notebooks/01_data_preparation_v2.ipynb`: inspection, cleaning, EDA và chuẩn bị YOLO.
 - `notebooks/02_training_and_experiments.ipynb`: baseline, đánh giá validation, phân tích lỗi và cải tiến/chọn mô hình.
 - `notebooks/03_final_evaluation_and_inference.ipynb`: đánh giá test sau khi chốt mô hình và inference ảnh mới.
 
