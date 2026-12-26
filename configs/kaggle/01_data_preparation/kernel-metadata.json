@@ -1,0 +1,16 @@
+{
+  "id": "qgdong/cs406-mask-data-preparation",
+  "title": "CS406 Mask Data Preparation",
+  "code_file": "01_data_preparation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "qgdong/maskfacedataset"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

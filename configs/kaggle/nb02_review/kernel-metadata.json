@@ -1,0 +1,17 @@
+{
+  "id": "qgdong/cs406-nb02-review",
+  "title": "CS406 NB02 Review",
+  "code_file": "nb02_review.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "qgdong/cs406-mask-preparation-v2",
+    "qgdong/cs406-mask-training"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "qgdong/cs406-mask-training",
+  "title": "CS406 Mask Training",
+  "code_file": "02_training_and_experiments.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "qgdong/cs406-mask-preparation-v2"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

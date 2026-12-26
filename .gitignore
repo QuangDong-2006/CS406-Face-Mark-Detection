@@ -58,6 +58,12 @@ ENV/
 .ipynb_checkpoints/
 
 # Local environment variables and secrets.
+.kaggle/
+kaggle.json
+api_kaggle.txt
+access_token
+KAGGLE_API_TOKEN
+/runs/kaggle/
 .env
 .env.*
 !.env.example

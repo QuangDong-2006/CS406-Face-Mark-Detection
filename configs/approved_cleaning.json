@@ -1,0 +1,243 @@
+{
+  "excluded_images": [
+    "images/maksssksksss11.png",
+    "images/maksssksksss112.png",
+    "images/maksssksksss13.png",
+    "images/maksssksksss130.png",
+    "images/maksssksksss132.png",
+    "images/maksssksksss139.png",
+    "images/maksssksksss145.png",
+    "images/maksssksksss151.png",
+    "images/maksssksksss156.png",
+    "images/maksssksksss173.png",
+    "images/maksssksksss176.png",
+    "images/maksssksksss199.png",
+    "images/maksssksksss2.png",
+    "images/maksssksksss206.png",
+    "images/maksssksksss223.png",
+    "images/maksssksksss24.png",
+    "images/maksssksksss250.png",
+    "images/maksssksksss253.png",
+    "images/maksssksksss255.png",
+    "images/maksssksksss258.png",
+    "images/maksssksksss272.png",
+    "images/maksssksksss276.png",
+    "images/maksssksksss280.png",
+    "images/maksssksksss282.png",
+    "images/maksssksksss29.png",
+    "images/maksssksksss305.png",
+    "images/maksssksksss307.png",
+    "images/maksssksksss309.png",
+    "images/maksssksksss331.png",
+    "images/maksssksksss371.png",
+    "images/maksssksksss386.png",
+    "images/maksssksksss387.png",
+    "images/maksssksksss388.png",
+    "images/maksssksksss406.png",
+    "images/maksssksksss410.png",
+    "images/maksssksksss423.png",
+    "images/maksssksksss424.png",
+    "images/maksssksksss428.png",
+    "images/maksssksksss431.png",
+    "images/maksssksksss440.png",
+    "images/maksssksksss445.png",
+    "images/maksssksksss453.png",
+    "images/maksssksksss459.png",
+    "images/maksssksksss467.png",
+    "images/maksssksksss484.png",
+    "images/maksssksksss495.png",
+    "images/maksssksksss496.png",
+    "images/maksssksksss498.png",
+    "images/maksssksksss514.png",
+    "images/maksssksksss52.png",
+    "images/maksssksksss525.png",
+    "images/maksssksksss534.png",
+    "images/maksssksksss545.png",
+    "images/maksssksksss562.png",
+    "images/maksssksksss564.png",
+    "images/maksssksksss566.png",
+    "images/maksssksksss603.png",
+    "images/maksssksksss611.png",
+    "images/maksssksksss613.png",
+    "images/maksssksksss623.png",
+    "images/maksssksksss627.png",
+    "images/maksssksksss634.png",
+    "images/maksssksksss640.png",
+    "images/maksssksksss647.png",
+    "images/maksssksksss657.png",
+    "images/maksssksksss658.png",
+    "images/maksssksksss659.png",
+    "images/maksssksksss666.png",
+    "images/maksssksksss672.png",
+    "images/maksssksksss673.png",
+    "images/maksssksksss680.png",
+    "images/maksssksksss693.png",
+    "images/maksssksksss698.png",
+    "images/maksssksksss702.png",
+    "images/maksssksksss717.png",
+    "images/maksssksksss718.png",
+    "images/maksssksksss728.png",
+    "images/maksssksksss737.png",
+    "images/maksssksksss741.png",
+    "images/maksssksksss748.png",
+    "images/maksssksksss756.png",
+    "images/maksssksksss76.png",
+    "images/maksssksksss760.png",
+    "images/maksssksksss761.png",
+    "images/maksssksksss782.png",
+    "images/maksssksksss786.png",
+    "images/maksssksksss795.png",
+    "images/maksssksksss807.png",
+    "images/maksssksksss815.png",
+    "images/maksssksksss824.png",
+    "images/maksssksksss830.png",
+    "images/maksssksksss832.png",
+    "images/maksssksksss835.png",
+    "images/maksssksksss847.png",
+    "images/maksssksksss9.png",
+    "images/maksssksksss94.png",
+    "images/maksssksksss99.png"
+  ],
+  "corrections": [
+    {
+      "image_path": "images/maksssksksss110.png",
+      "annotation_path": "annotations/maksssksksss110.xml",
+      "object_index": 24,
+      "label": "without_mask",
+      "before": [
+        381.0,
+        14.0,
+        401.0,
+        34.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "a1fe830bdada7c6439eacd437b40b909bca0aa3b454266591bf8d06ec28c01e1"
+    },
+    {
+      "image_path": "images/maksssksksss231.png",
+      "annotation_path": "annotations/maksssksksss231.xml",
+      "object_index": 14,
+      "label": "with_mask",
+      "before": [
+        392.0,
+        86.0,
+        401.0,
+        106.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "5b1911e581fe5836f185a5e84f9fe2cee6ad12e5774b4bb3377be433106148c7"
+    },
+    {
+      "image_path": "images/maksssksksss251.png",
+      "annotation_path": "annotations/maksssksksss251.xml",
+      "object_index": 19,
+      "label": "with_mask",
+      "before": [
+        373.0,
+        76.0,
+        401.0,
+        114.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "e62837ea935f8c1b0ec0412cfd3c0e19e2f072de9172cc84bfa31c03ed8baa6b"
+    },
+    {
+      "image_path": "images/maksssksksss457.png",
+      "annotation_path": "annotations/maksssksksss457.xml",
+      "object_index": 5,
+      "label": "with_mask",
+      "before": [
+        389.0,
+        56.0,
+        401.0,
+        83.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "6fa360eab148a02ea1ab5c38d5011e032c7cf5feeca978e1e7017f1bab535e82"
+    },
+    {
+      "image_path": "images/maksssksksss5.png",
+      "annotation_path": "annotations/maksssksksss5.xml",
+      "object_index": 1,
+      "label": "without_mask",
+      "before": [
+        364.0,
+        30.0,
+        401.0,
+        66.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "6567da9fc8656deff932180c414de69f19e5fc815ac512583b35bf5836ee1e60"
+    },
+    {
+      "image_path": "images/maksssksksss501.png",
+      "annotation_path": "annotations/maksssksksss501.xml",
+      "object_index": 5,
+      "label": "with_mask",
+      "before": [
+        357.0,
+        65.0,
+        401.0,
+        132.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "08048743756407bf278c8e5d29ac8bb64538ebfa066d5b7615dd7fc01c05e77a"
+    },
+    {
+      "image_path": "images/maksssksksss616.png",
+      "annotation_path": "annotations/maksssksksss616.xml",
+      "object_index": 10,
+      "label": "with_mask",
+      "before": [
+        394.0,
+        92.0,
+        401.0,
+        111.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "4c8337923069b6664c07058de10235c763235fbe24618586320b4c52c6178879"
+    },
+    {
+      "image_path": "images/maksssksksss706.png",
+      "annotation_path": "annotations/maksssksksss706.xml",
+      "object_index": 14,
+      "label": "with_mask",
+      "before": [
+        368.0,
+        162.0,
+        401.0,
+        219.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "c98c960a33d9a32a6b1036a9751dc7722397ddef8290b05773f66db0d79b40d6"
+    },
+    {
+      "image_path": "images/maksssksksss787.png",
+      "annotation_path": "annotations/maksssksksss787.xml",
+      "object_index": 7,
+      "label": "with_mask",
+      "before": [
+        360.0,
+        79.0,
+        401.0,
+        139.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "412549f7fbaed371cd92369742f3983beda0495e6ca0c89647f4ee0e649be856"
+    },
+    {
+      "image_path": "images/maksssksksss93.png",
+      "annotation_path": "annotations/maksssksksss93.xml",
+      "object_index": 8,
+      "label": "with_mask",
+      "before": [
+        388.0,
+        72.0,
+        401.0,
+        92.0
+      ],
+      "after_xmax": 400,
+      "annotation_sha256": "40692699792d079dc6bf49471871e77f04ae7786ee92cad02955e47b6efdba78"
+    }
+  ]
+}

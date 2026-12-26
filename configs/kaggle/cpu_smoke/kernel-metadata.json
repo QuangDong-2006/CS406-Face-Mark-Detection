@@ -1,0 +1,14 @@
+{
+  "id": "qgdong/cs406-mask-cpu-smoke",
+  "title": "CS406 Mask Cpu Smoke",
+  "code_file": "cpu_smoke.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

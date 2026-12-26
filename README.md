@@ -11,19 +11,19 @@ Given an image, locate relevant faces with bounding boxes and assign a target cl
 ## Target Classes
 | Class | Meaning | Class ID |
 | --- | --- | --- |
-| `with_mask` | Face with a mask worn correctly | TBD |
-| `without_mask` | Face without a mask | TBD |
+| `with_mask` | Face with a mask worn correctly | 0 |
+| `without_mask` | Face without a mask | 1 |
 
-The dataset's actual labels remain unverified. Handling of additional labels, including incorrectly worn masks if present: **TBD**, subject to inspection and user approval.
+Inspection found mask_weared_incorrect. The user approved excluding all 97 images containing it and correcting 10 reviewed right-boundary boxes in derived annotations. The original data stays unchanged.
 
 ## Proposed Model
 The proposed main model is **YOLO26s**. Framework compatibility, pretrained weight identifier, library versions, GPU/CUDA environment, input resolution, and hyperparameters: **TBD**. No model has been downloaded or trained.
 
 ## Project Structure
-The existing `Face Mask Detection/` directory is the project root. No nested `Face-Mask-Detection/` directory is needed.
+The existing repository directory is the project root. No nested project directory is needed.
 
 ```text
-Face Mask Detection/
+CS406-Face-Mark-Detection/
 |-- app/
 |   `-- .gitkeep
 |-- configs/
@@ -44,15 +44,9 @@ Face Mask Detection/
 |   `-- trained/
 |       `-- .gitkeep
 |-- notebooks/
-|   |-- 01_dataset_inspection.ipynb
-|   |-- 02_dataset_cleaning.ipynb
-|   |-- 03_exploratory_data_analysis.ipynb
-|   |-- 04_dataset_preparation.ipynb
-|   |-- 05_yolo26s_baseline.ipynb
-|   |-- 06_model_evaluation.ipynb
-|   |-- 07_error_analysis.ipynb
-|   |-- 08_model_improvement.ipynb
-|   `-- 09_final_inference.ipynb
+|   |-- 01_data_preparation.ipynb
+|   |-- 02_training_and_experiments.ipynb
+|   `-- 03_final_evaluation_and_inference.ipynb
 |-- reports/
 |   |-- figures/
 |   |   `-- .gitkeep
@@ -110,7 +104,37 @@ This pipeline is a roadmap. Each subsequent task requires a user request. The te
 Planned metrics are precision, recall, F1-score, mAP@0.5, mAP@0.5:0.95, per-class performance, and a confusion matrix. Confidence thresholds, IoU matching protocol, evaluation split details, and any inference latency measurement protocol: **TBD**. All measured results: **TBD**.
 
 ## Project Status
-**TASK 01 — Project Initialization:** directory scaffolding, nine Markdown-only notebooks, and project management files are initialized. Dataset quality and annotation format remain unverified. No dataset cleaning, EDA, split preparation, training, evaluation, or inference has been performed. The prototype and report have not been implemented.
+**Notebook consolidation:** the nine original notebooks are reorganized into three:
+
+| Notebook | Scope | Implementation status |
+| --- | --- | --- |
+| `01_data_preparation.ipynb` | Inspection, cleaning, EDA, YOLO dataset preparation | Complete Kaggle preparation code; audit first, cleaning/EDA/export require reviewed decisions |
+| `02_training_and_experiments.ipynb` | Baseline, validation, error analysis, experiments, model selection | Markdown outline only |
+| `03_final_evaluation_and_inference.ipynb` | Frozen-model test evaluation and inference on new images | Markdown outline only |
+
+Validation evaluation from the old notebook 06 belongs to notebook 02; final test evaluation belongs to notebook 03. Notebook 01 now contains the complete preparation workflow requested for Kaggle, including its reusable helper source so the `.ipynb` can be uploaded alone. Dataset statistics, annotation schema, class IDs and official split policy remain **TBD** pending actual outputs. No real dataset was processed and no notebook was executed during this implementation.
+
+## Running Notebook 01 on Kaggle
+
+1. Import `notebooks/01_data_preparation.ipynb` into Kaggle and attach `qgdong/maskfacedataset` through Add Input. Original source, license and dataset version remain **TBD**. CPU is enough; this notebook contains no installation, download or training commands.
+2. Run sections 1–4 for the full audit. The notebook supports VOC-style XML after schema checks; it reports unsupported formats instead of guessing class IDs. If automatic path detection fails, set `DATASET_DIR` using the actual Input path.
+3. Review `audit/summary.json`, label records, issues and duplicate candidates. Section 5 requires explicit class mapping, coordinate convention, approved cleaning choices and split policy. Unknown labels must be reported and their handling agreed before configuring exclusion. Excluding such data removes whole images, not only their unknown objects.
+4. Choose verified existing splits, an explicit split manifest, or a newly approved group split. No ratios or new split are selected automatically. Manifest CSV columns are `image_path,split` for all audited images, including exclusions; an optional source-group CSV has `image_path,group_id`. Paths are relative to the attached dataset root.
+5. Run sections 5–9 after reviewing the decisions. EDA and ground-truth previews use the confirmed **train** subset only. Unresolved decisions produce an `audit_only` handoff with blockers; they never produce a successful dataset status.
+6. Successful export writes `dataset/images/{train,val,test}`, matching `dataset/labels/...`, `dataset/data.yaml`, manifests, cleaning logs and validation summaries under a fresh `results/data_preparation/<run_id>/` in the Kaggle working directory. Source files stay unchanged.
+7. Save the Kaggle Notebook version with outputs, then attach that output in notebook 02 and locate `dataset/data.yaml` in the selected run. The YAML omits `path` and uses paths relative to its own directory. Keep the YAML and dataset together when relocating.
+
+Hash and near-duplicate checks cannot prove independence of all subjects, videos or acquisition sessions. Review candidate groups and provide known source groups; the notebook records this limitation. Creating or replacing splits requires explicit approval and seed 42. Files are written exclusively: a changed preparation decision after export requires a fresh run rather than overwriting artifacts.
+
+The canonical reusable functions live in `src/data/preparation.py`; the same source is embedded in notebook 01 for a single-file Kaggle upload. Helper changes must be synchronized with that embedded cell. Notebook 02 and 03 remain outlines.
+
+## Validation
+
+`tests/test_data_preparation.py` checks the preparation helpers using synthetic images and XML in temporary directories. It does not execute notebooks or touch `data/raw/`:
+
+```powershell
+python -m unittest discover -s tests -p test_data_preparation.py -v
+```
 
 ## Installation Instructions
 These instructions are for a later, explicitly authorized environment setup. No installation was performed during TASK 01.
@@ -131,3 +155,15 @@ These instructions are for a later, explicitly authorized environment setup. No 
    ```
 
 `requirements.txt` intentionally leaves versions unpinned until the environment is established. Choose the intended environment as the VS Code notebook kernel. Do not run notebooks, download weights, or start training as part of initialization.
+
+## Notebook 01 completed on Kaggle
+
+Version 5 of qgdong/cs406-mask-data-preparation completed and exported a verified two-class YOLO dataset.
+Local dataset YAML is data/dataset/yolo26s_seed42_v1/data.yaml. Train/validation/test have 529/114/113 images,
+with 2226/457/485 annotated objects. Split is frozen at seed 42 with group-aware target ratios 70/15/15.
+No detected exact, pixel or reviewed related group crosses splits. Source/session metadata remains incomplete,
+so independence of all subjects/sources is not proven. IDs are with_mask=0 and without_mask=1.
+VOC one-based inclusive coordinates are the documented interpretation. EDA used train only.
+Decisions and the frozen manifests are embedded in notebook 01 and configs/data_preparation_decisions.json.
+Reports and figures are under runs/kaggle/01_data_preparation/20261220T121938161864Z/.
+The current result supersedes earlier staged-work instructions. Notebook 02 and 03 are still outlines.
