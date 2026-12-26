@@ -32,7 +32,7 @@ Có thể đối chiếu [bảng so sánh trên tập xác thực](output/metric
 
 ## Chạy thử và tái lập
 
-- [Ứng dụng Streamlit](app/README.md) nhận ảnh, video hoặc webcam. Bản ZIP đầy đủ kèm trọng số Baseline tại `models/trained/best.pt`.
+- [Ứng dụng Streamlit](app/README.md) nhận ảnh, video hoặc webcam. Nhánh `submission` đã có [trọng số Baseline](models/trained/best.pt). Ứng dụng tự nạp mô hình, không cần tài khoản Kaggle.
 - [Hướng dẫn Kaggle](KAGGLE.md) liệt kê các đầu vào, phiên bản mô hình và cấu hình cần thiết khi chạy lại. Dữ liệu gốc và toàn bộ thư mục đầu ra trên Kaggle không nằm trong gói nộp.
 - [Danh mục gói nộp](SUBMISSION.md) ghi rõ nguồn kết quả, các tệp kèm theo và lệnh kiểm thử.
 

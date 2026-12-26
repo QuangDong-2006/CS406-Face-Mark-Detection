@@ -23,7 +23,7 @@ NB02 đính kèm 10 ảnh xác thực ở mục 7.7 để đọc phân tích l�
 
 - `reports/` chứa [bản Word](reports/Lab5_24520310_NguyenQuangDong.docx), [bản Markdown](reports/final_report.md) và bảy hình được dùng trong báo cáo ở `figures/lab5/`.
 - `output/metrics/` chứa các tệp CSV gốc về hai thí nghiệm, điểm tổng hợp, điểm từng lớp, thời gian xử lý và số phát hiện theo từng khung hình.
-- `app/` chứa [ứng dụng minh họa](app/README.md). Gói đầy đủ kèm `models/trained/best.pt`. Trọng số này được loại khỏi Git.
+- `app/` chứa [ứng dụng minh họa](app/README.md). Nhánh `submission` và gói ZIP đầy đủ đều có [trọng số Baseline](models/trained/best.pt) để chạy thử.
 - `src/data/` và `tests/` chứa mã hỗ trợ chuẩn bị dữ liệu và 20 kiểm thử. Các notebook tự chứa mã dùng trên Kaggle.
 - `configs/` lưu quy tắc làm sạch, quyết định chia tập và cấu hình Kaggle. `scripts/run_kaggle.py` hỗ trợ kiểm tra notebook và gửi phiên bản mới khi cần. Xem [hướng dẫn tái lập](KAGGLE.md).
 
