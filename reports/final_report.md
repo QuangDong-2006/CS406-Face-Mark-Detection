@@ -1,56 +1,58 @@
-# Face Mask Detection Using YOLO26s
+# Phát hiện khuôn mặt và khẩu trang bằng YOLO26s
 
-## Abstract
+## Tóm tắt
 
-This project develops an object detection system that locates faces and classifies mask status into two classes, `with_mask` and `without_mask`. The workflow covers data audit, approved cleaning, group-aware splitting, YOLO annotation export, YOLO26s training, validation experiments, held-out test evaluation, error analysis, and a Streamlit prototype. The original dataset was preserved. After cleaning, the derived dataset contains 756 images and 3,168 annotated faces. A frozen split contains 529 training images, 114 validation images, and 113 test images.
+Đồ án xây dựng hệ thống phát hiện khuôn mặt và phân loại tình trạng khẩu trang thành hai lớp `with_mask` và `without_mask` bằng YOLO26s. Quy trình gồm kiểm tra dữ liệu, làm sạch theo quyết định đã duyệt, chia tập theo nhóm, chuyển đổi sang định dạng YOLO, huấn luyện, đánh giá, phân tích lỗi và xây dựng prototype Streamlit.
 
-Two training conditions were compared on the same split with seed 42. The baseline used the original images. The second condition used CLAHE on the luminance channel. The baseline was selected because its validation mAP@0.5:0.95 was 63.74%, compared with 63.22% for CLAHE. On the held-out test set, the selected model achieved precision 90.34%, recall 88.66%, F1 89.49%, mAP@0.5 92.34%, and mAP@0.5:0.95 62.39%. The application prototype supports image, video, and webcam input.
+Sau khi làm sạch, dữ liệu dẫn xuất có 756 ảnh và 3.168 đối tượng. Split cố định gồm 529 ảnh train, 114 ảnh validation và 113 ảnh test. Thí nghiệm Baseline và CLAHE dùng cùng split và `SEED=42`. Baseline được chọn bằng mAP@0.5:0.95 trên validation, đạt 63,74%, cao hơn CLAHE là 63,22%.
 
-**Keywords:** face mask detection, YOLO26s, object detection, CLAHE, validation, error analysis, Streamlit
+Trên test, mô hình được chọn đạt Precision 90,34%, Recall 88,66%, F1 89,49%, mAP@0.5 92,34% và mAP@0.5:0.95 62,39%. Prototype hỗ trợ ảnh, video và webcam.
 
-## 1. Introduction
+**Từ khóa:** phát hiện đối tượng, phát hiện khẩu trang, YOLO26s, CLAHE, Streamlit.
 
-Face mask detection combines object localization and class prediction. For every relevant face, the model must predict a bounding box and assign a mask-status class. This is more demanding than image classification because several faces can appear in one image and the model must handle different scales, poses, lighting conditions, and partial occlusion.
+## 1. Giới thiệu
 
-The project objective is to build a reproducible two-class detector and evaluate it without using the test set for model selection. The main research question for the improvement experiment is whether applying CLAHE to the luminance channel improves detection compared with the original-image baseline.
+Phát hiện khẩu trang cần đồng thời định vị khuôn mặt bằng bounding box và phân loại trạng thái của từng khuôn mặt. Bài toán khó hơn phân loại ảnh vì một ảnh có thể chứa nhiều người, khuôn mặt có kích thước khác nhau, bị che khuất hoặc xuất hiện trong điều kiện ánh sáng không đồng đều.
 
-The work is organized into three notebooks. Notebook 01 audits and prepares the data. Notebook 02 trains the baseline and CLAHE variants and selects a checkpoint using validation data. Notebook 03 evaluates the frozen model on the test set and runs inference on independent demonstration media.
+Mục tiêu của đồ án là xây dựng một detector hai lớp có quy trình tái lập được. Tập test được giữ riêng, không dùng để chọn mô hình hoặc điều chỉnh tham số. Câu hỏi của thí nghiệm cải tiến là CLAHE có cải thiện kết quả so với ảnh gốc hay không.
 
-## 2. Dataset and data governance
+Ba notebook tương ứng với ba giai đoạn. NB01 chuẩn bị dữ liệu. NB02 huấn luyện và chọn mô hình bằng validation. NB03 đánh giá mô hình đã cố định trên test, phân tích lỗi và chạy inference trên tư liệu bên ngoài.
 
-### 2.1 Original data and annotation format
+## 2. Dữ liệu và quản lý dữ liệu
 
-The source package was attached in Kaggle as `qgdong/maskfacedataset`. The inspected annotations use Pascal VOC XML files paired with image files. The annotation convention used for conversion is one-based inclusive VOC coordinates. The project records this convention explicitly because a one-pixel difference changes the normalized YOLO box.
+### 2.1. Dữ liệu gốc và annotation
 
-The source provenance and license metadata were not fully verified during this project. This is reported as a limitation rather than inferred from the directory name or the Kaggle slug.
+Dữ liệu được gắn trên Kaggle với tên `qgdong/maskfacedataset`. Annotation được kiểm tra theo Pascal VOC XML và ghép với ảnh tương ứng. Quy ước tọa độ dùng khi chuyển đổi là VOC một-based, biên inclusive. Quy ước này được ghi rõ vì chênh lệch một pixel có thể làm thay đổi bounding box chuẩn hóa.
 
-### 2.2 Approved cleaning decisions
+Nguồn gốc và license của bộ dữ liệu chưa được xác minh đầy đủ. Báo cáo giữ nguyên giới hạn này thay vì suy đoán từ tên thư mục hoặc Kaggle slug.
 
-The audit found a third label, `mask_weared_incorrect`. The project decision was to exclude every image containing that label because the final task has two target classes. Exclusion was performed at image level so that an image was never retained with an incomplete set of face annotations.
+### 2.2. Các quyết định cleaning
 
-The audit also found right-boundary boxes with `xmax=401` for images whose width is 400 pixels. After reviewing the affected crops and contact sheet, the approved correction changed only the ten remaining boxes from 401 to 400. The original files under `data/raw/` were not overwritten.
+Audit phát hiện nhãn `mask_weared_incorrect`. Vì bài toán cuối chỉ có hai lớp, toàn bộ 97 ảnh chứa nhãn này được loại khỏi dữ liệu dẫn xuất. Việc loại theo ảnh giúp không giữ lại một ảnh với tập annotation không đầy đủ.
 
-### 2.3 Split and leakage control
+Audit cũng phát hiện các box có `xmax=401` trong ảnh rộng 400 pixel. Sau khi xem crop và contact sheet, mười box còn lại được sửa riêng từ 401 xuống 400. Dữ liệu trong `data/raw/` không bị ghi đè.
 
-The final derived set contains 756 images. The frozen group-aware split uses seed 42 and target ratios of 70/15/15. The split contains 529 train images, 114 validation images, and 113 test images. Exact byte hashes, pixel hashes, dHash candidates, reviewed pHash relations, and the available manual group information were checked before export. No known exact or reviewed related group crosses a split boundary.
+### 2.3. Chia tập và kiểm tra leakage
 
-Hash checks cannot prove that all subjects, videos, or acquisition sessions are independent because complete source/session metadata was unavailable. This limitation is carried into the interpretation of the test result.
+Split cuối có 529 ảnh train, 114 ảnh validation và 113 ảnh test, theo tỷ lệ mục tiêu 70/15/15 với seed 42. Đã kiểm tra hash byte, hash pixel, ứng viên dHash, các quan hệ pHash đã review và thông tin group hiện có. Không có nhóm trùng chính xác hoặc nhóm liên quan đã review vượt qua ranh giới split.
 
-![Figure 1. Frozen split sizes](figures/fig01_split_distribution.png)
+Hash không thể chứng minh mọi subject, video hoặc session độc lập vì metadata nguồn chưa đầy đủ. Đây là giới hạn khi diễn giải kết quả test.
 
-*Figure 1. Image and annotation counts in the frozen split.*
+![Hình 1. Kích thước các split](figures/fig01_split_distribution.png)
 
-### 2.4 Class mapping and distribution
+*Hình 1. Số ảnh và số đối tượng trong split cố định.*
 
-The final class mapping is `with_mask=0` and `without_mask=1`. The training set contains 1,827 `with_mask` objects and 399 `without_mask` objects. Validation contains 375 and 82 objects, while test contains 406 and 79 objects respectively. The class imbalance is preserved in the split and is considered when interpreting per-class recall.
+### 2.4. Mapping và phân bố lớp
 
-![Figure 2. Class distribution](figures/fig02_class_distribution.png)
+Mapping cuối là `with_mask=0` và `without_mask=1`. Train có 1.827 đối tượng `with_mask` và 399 đối tượng `without_mask`. Validation có 375 và 82 đối tượng. Test có 406 và 79 đối tượng. Mất cân bằng lớp được giữ nguyên trong split và được xem xét khi phân tích Recall theo lớp.
 
-*Figure 2. Annotated object counts by class and split.*
+![Hình 2. Phân bố lớp](figures/fig02_class_distribution.png)
 
-## 3. YOLO dataset preparation
+*Hình 2. Số đối tượng theo lớp và theo split.*
 
-The cleaned Pascal VOC annotations were converted to YOLO format. For an image width `W` and height `H`, a VOC box `(xmin, ymin, xmax, ymax)` was converted to the normalized YOLO representation
+## 3. Chuẩn bị dataset YOLO
+
+Annotation Pascal VOC được chuyển sang định dạng YOLO. Với ảnh có chiều rộng `W`, chiều cao `H` và box `(xmin, ymin, xmax, ymax)`, các giá trị được chuẩn hóa theo:
 
 `x_center = ((xmin + xmax) / 2) / W`
 
@@ -60,101 +62,103 @@ The cleaned Pascal VOC annotations were converted to YOLO format. For an image w
 
 `box_height = (ymax - ymin) / H`
 
-The export validated image-label pairing, class IDs, object counts, normalized coordinates, split coverage, and source preservation. The final Kaggle handoff status was `dataset_exported_and_validated`. The local YAML reference is `data/dataset/yolo26s_seed42_v1/data.yaml` when the ignored local artifact is available.
+Exporter kiểm tra cặp ảnh-label, class ID, số đối tượng, tọa độ trong `[0,1]`, độ phủ manifest, leakage và việc bảo toàn dữ liệu nguồn. Handoff cuối có trạng thái `dataset_exported_and_validated`.
 
-The preparation helpers are covered by 20 unit tests using synthetic images and XML files. The tests include invalid boxes, missing annotations, split leakage, group conflicts, output placement, normalization, and source preservation.
+Các helper chuẩn bị dữ liệu được kiểm tra bằng 20 unit test với ảnh và XML tổng hợp. Test bao phủ box sai, annotation thiếu, leakage giữa split, group conflict, vị trí output, chuẩn hóa và bảo toàn nguồn.
 
-## 4. Experimental setup
+## 4. Thiết lập thực nghiệm
 
-### 4.1 Environment and fixed settings
+### 4.1. Môi trường và tham số cố định
 
-Training and evaluation were performed on Kaggle. The selected NB02 run recorded a Tesla T4 GPU, Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Ultralytics 8.4.40, and OpenCV 4.14.0. The random seed was 42. The input size was 640 pixels, batch size was 16, and the maximum training length was 100 epochs with early stopping patience 20.
+Huấn luyện và đánh giá được thực hiện trên Kaggle. Run NB02 ghi nhận GPU Tesla T4, Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Ultralytics 8.4.40 và OpenCV 4.14.0. Seed là 42, kích thước ảnh 640, batch size 16, tối đa 100 epoch và patience 20.
 
-Inference used confidence threshold 0.25 and IoU threshold 0.70. For metric matching, a prediction was matched to a same-class ground-truth box when IoU reached 0.50. The test set was not used for training, tuning, or model selection.
+Inference dùng confidence 0,25 và IoU 0,70. Khi ghép prediction với ground truth, ngưỡng IoU là 0,50. Test không được dùng để train, tuning hoặc chọn mô hình.
 
-### 4.2 Baseline and CLAHE experiment
+### 4.2. Baseline và CLAHE
 
-The baseline was trained on the original images. The improvement branch applied CLAHE to the luminance channel in Lab color space with an 8 by 8 tile grid and clip limit 2.0. The labels and image dimensions were unchanged. Both branches used the same split, seed, model family, input size, and training protocol.
+Baseline huấn luyện trên ảnh gốc. Nhánh CLAHE cân bằng tương phản cục bộ trên kênh độ sáng trong không gian Lab, dùng lưới 8 × 8 và clip limit 2,0. Nhãn và kích thước ảnh không thay đổi. Hai nhánh dùng cùng split, seed, model family, input size và protocol.
 
-The baseline stopped at epoch 82 after early stopping. Its best validation mAP@0.5:0.95 was 63.93%, with a final reevaluation value of 63.74%. CLAHE reached its highest recorded value at epoch 99 and finished at 63.22% in the comparable evaluation. The two branches were each trained once, so the comparison describes this controlled run and does not establish stability across multiple seeds.
+Baseline dừng ở epoch 82 do early stopping. mAP@0.5:0.95 cao nhất trong lịch sử là 63,93%, còn giá trị đánh giá lại là 63,74%. CLAHE đạt đỉnh ở epoch 99 và giá trị so sánh là 63,22%. Mỗi điều kiện chỉ chạy một lần nên chưa thể kết luận độ ổn định qua nhiều seed.
 
-## 5. Validation results and model selection
+## 5. Kết quả validation và chọn mô hình
 
-| Method | Precision | Recall | F1 | mAP@0.5 | mAP@0.5:0.95 |
+| Phương pháp | Precision | Recall | F1 | mAP@0.5 | mAP@0.5:0.95 |
 |---|---:|---:|---:|---:|---:|
-| Baseline | 0.9385 | 0.9015 | 0.9196 | 0.9031 | 0.6374 |
-| CLAHE | 0.9386 | 0.9037 | 0.9208 | 0.8852 | 0.6322 |
+| Baseline | 0,9385 | 0,9015 | 0,9196 | 0,9031 | 0,6374 |
+| CLAHE | 0,9386 | 0,9037 | 0,9208 | 0,8852 | 0,6322 |
 
-![Figure 3. Validation comparison](figures/fig03_validation_comparison.png)
+![Hình 3. So sánh validation](figures/fig03_validation_comparison.png)
 
-*Figure 3. Validation metrics for the two training conditions.*
+*Hình 3. So sánh metrics validation của Baseline và CLAHE.*
 
-CLAHE increased the fixed-threshold recall slightly, from 0.9015 to 0.9037, and changed F1 from 0.9196 to 0.9208. Its mAP@0.5 decreased by about 1.79 percentage points and its mAP@0.5:0.95 decreased by about 0.52 percentage points. The selection rule prioritized validation mAP@0.5:0.95, so the baseline checkpoint was selected. This rule was defined before reading the held-out test result.
+CLAHE tăng Recall tại ngưỡng cố định từ 0,9015 lên 0,9037 và F1 từ 0,9196 lên 0,9208. Tuy nhiên mAP@0.5 giảm khoảng 1,79 điểm phần trăm, còn mAP@0.5:0.95 giảm khoảng 0,52 điểm phần trăm. Quy tắc chọn mô hình ưu tiên mAP@0.5:0.95 trên validation nên Baseline được chọn.
 
-The selected baseline checkpoint is the `best.pt` file from the baseline branch. Its SHA-256 is `6e38a45a53f1cd86e01b6e9584930b7bd15f3b1b50aee69dde1a4a9ee735e5fb`. The same digest is checked by the Streamlit application before loading a model.
+Checkpoint được chọn là `best.pt` của nhánh Baseline. SHA-256 là `6e38a45a53f1cd86e01b6e9584930b7bd15f3b1b50aee69dde1a4a9ee735e5fb`. Streamlit kiểm tra đúng digest này trước khi nạp model.
 
-## 6. Held-out test evaluation
+## 6. Đánh giá trên test
 
-The frozen baseline was evaluated on 113 test images containing 485 annotated faces. The result is shown below.
+Mô hình Baseline cố định được đánh giá trên 113 ảnh test với 485 khuôn mặt được gán nhãn.
 
-| Class | Precision | Recall | F1 | AP@0.5 | AP@0.5:0.95 |
+| Lớp | Precision | Recall | F1 | AP@0.5 | AP@0.5:0.95 |
 |---|---:|---:|---:|---:|---:|
-| with_mask | 0.9158 | 0.8842 | 0.8997 | 0.9320 | 0.6499 |
-| without_mask | 0.8452 | 0.8987 | 0.8712 | 0.9148 | 0.5979 |
-| Overall | 0.9034 | 0.8866 | 0.8949 | 0.9234 | 0.6239 |
+| with_mask | 0,9158 | 0,8842 | 0,8997 | 0,9320 | 0,6499 |
+| without_mask | 0,8452 | 0,8987 | 0,8712 | 0,9148 | 0,5979 |
+| Tổng | 0,9034 | 0,8866 | 0,8949 | 0,9234 | 0,6239 |
 
-![Figure 4. Test performance by class](figures/fig04_test_by_class.png)
+![Hình 4. Kết quả test theo lớp](figures/fig04_test_by_class.png)
 
-*Figure 4. Test metrics for the selected baseline by class.*
+*Hình 4. Metrics test của Baseline theo từng lớp.*
 
-The overall test mAP@0.5 is higher than the validation value, while mAP@0.5:0.95 is lower. These values come from different data subsets and do not by themselves prove overfitting. The `without_mask` class has lower precision and F1 than `with_mask`, while its recall is slightly higher. The lower precision is consistent with more false positive class assignments under the fixed threshold.
+mAP@0.5 trên test cao hơn validation, trong khi mAP@0.5:0.95 thấp hơn. Hai giá trị đến từ hai tập khác nhau nên không đủ để khẳng định overfitting. Lớp `without_mask` có Precision và F1 thấp hơn `with_mask`, nhưng Recall cao hơn một chút. Điều này phù hợp với việc lớp này có nhiều dự đoán dương tính sai hơn ở ngưỡng cố định.
 
-## 7. Error analysis
+## 7. Phân tích lỗi
 
-At confidence 0.25 and matching IoU 0.50, the test analysis counted 55 false negatives and 46 false positives. The logged error categories include 29 background false positives, 11 duplicate predictions, 4 class errors, and 2 localization errors. An image can contribute to more than one category because several faces can appear in the same frame.
+Ở confidence 0,25 và IoU ghép 0,50, mô hình có 55 false negative và 46 false positive. Các nhóm lỗi ghi nhận gồm 29 dự đoán nền, 11 dự đoán trùng, 4 lỗi nhầm lớp và 2 lỗi lệch vị trí. Một ảnh có thể đóng góp vào nhiều nhóm vì có nhiều khuôn mặt.
 
-![Figure 5. Error summary](figures/fig05_error_summary.png)
+![Hình 5. Tổng hợp lỗi](figures/fig05_error_summary.png)
 
-*Figure 5. Main error counts recorded on the test set.*
+*Hình 5. Số lượng các nhóm lỗi chính trên test.*
 
-The analysis also examined small faces and dark images. Small faces were defined using the project threshold of less than 1% of image area. The analysis found lower correctness for the small-face group than for the non-small group. Brightness grouping was defined relatively within the test set, so it should be interpreted as a diagnostic grouping rather than a universal illumination threshold.
+Phân tích cũng tách nhóm khuôn mặt nhỏ và ảnh tối. Khuôn mặt nhỏ được định nghĩa là box chiếm dưới 1% diện tích ảnh, theo quy ước đã dùng trong NB01. Kết quả cho thấy nhóm khuôn mặt nhỏ có độ đúng thấp hơn nhóm còn lại. Nhóm độ sáng được tạo tương đối trong test nên chỉ dùng để chẩn đoán trên tập này.
 
-The most important practical failure mode is missed or weakly localized small faces in crowded scenes. The examples selected in NB03 show that a single image can combine missed faces, background detections, duplicate boxes, and class confusion. These findings suggest that future improvements should investigate scale and crowding while keeping validation as the selection split.
+Lỗi thực tế đáng chú ý nhất là bỏ sót hoặc định vị chưa tốt khuôn mặt nhỏ trong cảnh đông người. Một ảnh có thể đồng thời có khuôn mặt bị bỏ sót, box nền, box trùng và nhầm lớp. Các cải tiến sau nên tập trung vào scale và crowding, đồng thời tiếp tục chọn cấu hình bằng validation.
 
-## 8. Inference speed and external demonstrations
+## 8. Tốc độ và inference bên ngoài
 
-The test run recorded mean preprocessing time of 2.04 ms, model inference time of 18.90 ms, and postprocessing time of 0.37 ms per image. The mean total was 21.64 ms per image, corresponding to approximately 46.22 FPS on the Kaggle GPU.
+NB03 ghi nhận thời gian trung bình 2,04 ms cho preprocessing, 18,90 ms cho inference và 0,37 ms cho postprocessing. Tổng thời gian là 21,64 ms/ảnh, tương đương khoảng 46,22 FPS trên GPU Kaggle.
 
-![Figure 6. Inference time components](figures/fig06_speed.png)
+![Hình 6. Thành phần thời gian inference](figures/fig06_speed.png)
 
-*Figure 6. Mean inference time components from the final evaluation run.*
+*Hình 6. Thời gian trung bình của các thành phần inference.*
 
-NB03 also ran the frozen model on five external images and one video. The video contained 1,719 frames and produced an annotated MP4. These media demonstrate the application flow and are not part of the accuracy protocol. The Streamlit prototype exposes the same baseline checkpoint for image, video, and webcam input.
+NB03 chạy model trên 5 ảnh bên ngoài và 1 video. Video có 1.719 frame và được xuất thành MP4 có annotation. Các tư liệu này chỉ minh họa khả năng sử dụng, không được dùng để tính accuracy.
 
-## 9. Reproducibility and implementation handoff
+Prototype Streamlit hỗ trợ ảnh, video và webcam. Ứng dụng dùng đúng checkpoint Baseline và kiểm tra SHA-256 trước inference.
 
-The repository contains the three source notebooks, preparation helpers, approved cleaning configuration, split decisions, Kaggle runner, tests, and Streamlit source. The notebook source files intentionally have empty outputs so they can be executed from a clean kernel. The corresponding completed Kaggle runs contain the actual outputs and logs.
+## 9. Khả năng tái lập và bàn giao
 
-The main run references are:
+Repository chứa ba notebook, helper chuẩn bị dữ liệu, cấu hình cleaning, quyết định split, Kaggle runner, test và mã Streamlit. Notebook nguồn giữ `outputs=[]` để có thể chạy từ kernel mới. Output thực tế nằm trong các run Kaggle tương ứng.
 
-- [NB01 data preparation](https://www.kaggle.com/code/qgdong/cs406-mask-preparation-v2)
-- [NB02 training and experiments](https://www.kaggle.com/code/qgdong/cs406-mask-training)
-- [NB03 final evaluation and inference](https://www.kaggle.com/code/qgdong/cs406-mask-evaluation)
+Các run chính:
 
-The local checkpoint and generated dataset are excluded from Git because they are large binary artifacts. A clean clone therefore requires attaching the relevant Kaggle outputs or restoring the local artifacts before running the application or notebooks.
+- [NB01 - Chuẩn bị dữ liệu](https://www.kaggle.com/code/qgdong/cs406-mask-preparation-v2)
+- [NB02 - Huấn luyện và thí nghiệm](https://www.kaggle.com/code/qgdong/cs406-mask-training)
+- [NB03 - Đánh giá cuối và inference](https://www.kaggle.com/code/qgdong/cs406-mask-evaluation)
 
-## 10. Limitations and future work
+Dataset, checkpoint và log Kaggle không đưa vào Git vì kích thước lớn và quy tắc quản lý artifact. Khi clone repository mới, cần gắn output Kaggle hoặc khôi phục artifact cục bộ trước khi chạy ứng dụng.
 
-The source dataset license and complete acquisition metadata remain unresolved. Known hash and near-duplicate checks reduce obvious leakage risk but cannot establish independence of all people and sessions. The baseline and CLAHE comparison uses one seed per condition, so confidence intervals and multi-seed stability are unavailable. The test set was evaluated only after model selection, but the test result should still be interpreted with the known metadata limitation.
+## 10. Hạn chế và hướng phát triển
 
-Future work should prioritize repeated-seed validation, more complete source grouping, calibration of the confidence threshold on validation, and targeted analysis of small faces and crowded scenes. Any new experiment should preserve the frozen test set and select configurations using validation data.
+License và provenance của dataset chưa được xác minh đầy đủ. Hash và near-duplicate check giảm rủi ro leakage rõ ràng nhưng không chứng minh mọi subject, video và session độc lập. So sánh Baseline và CLAHE chỉ có một seed cho mỗi điều kiện nên chưa có khoảng tin cậy hoặc đánh giá độ ổn định nhiều seed.
 
-## References
+Hướng tiếp theo gồm chạy nhiều seed, bổ sung source group metadata, hiệu chỉnh confidence trên validation và nghiên cứu riêng các trường hợp khuôn mặt nhỏ hoặc cảnh đông người. Mọi thí nghiệm mới cần giữ nguyên test và chọn cấu hình bằng validation.
 
-1. Ultralytics. YOLO26 documentation. https://docs.ultralytics.com/models/yolo26/
-2. Ultralytics. Train mode documentation. https://docs.ultralytics.com/modes/train/
-3. Ultralytics. Validation mode documentation. https://docs.ultralytics.com/modes/val/
-4. OpenCV. CLAHE documentation. https://docs.opencv.org/4.x/d6/db6/classcv_1_1CLAHE.html
-5. Kaggle. CS406 Mask Preparation V2. https://www.kaggle.com/code/qgdong/cs406-mask-preparation-v2
-6. Kaggle. CS406 Mask Training. https://www.kaggle.com/code/qgdong/cs406-mask-training
-7. Kaggle. CS406 Mask Evaluation. https://www.kaggle.com/code/qgdong/cs406-mask-evaluation
+## Tài liệu tham khảo
+
+1. Ultralytics, [YOLO26 documentation](https://docs.ultralytics.com/models/yolo26/).
+2. Ultralytics, [Train mode](https://docs.ultralytics.com/modes/train/).
+3. Ultralytics, [Validation mode](https://docs.ultralytics.com/modes/val/).
+4. OpenCV, [CLAHE documentation](https://docs.opencv.org/4.x/d6/db6/classcv_1_1CLAHE.html).
+5. [Kaggle NB01](https://www.kaggle.com/code/qgdong/cs406-mask-preparation-v2).
+6. [Kaggle NB02](https://www.kaggle.com/code/qgdong/cs406-mask-training).
+7. [Kaggle NB03](https://www.kaggle.com/code/qgdong/cs406-mask-evaluation).
