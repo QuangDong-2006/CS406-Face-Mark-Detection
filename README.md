@@ -78,8 +78,6 @@ CS406-Face-Mark-Detection/
 |-- tests/
 |   `-- .gitkeep
 |-- .gitignore
-|-- AGENTS.md
-|-- PROJECT_CONTEXT.md
 |-- README.md
 `-- requirements.txt
 ```
@@ -126,7 +124,7 @@ Validation evaluation from the old notebook 06 belongs to notebook 02; final tes
 
 Hash and near-duplicate checks cannot prove independence of all subjects, videos or acquisition sessions. Review candidate groups and provide known source groups; the notebook records this limitation. Creating or replacing splits requires explicit approval and seed 42. Files are written exclusively: a changed preparation decision after export requires a fresh run rather than overwriting artifacts.
 
-The canonical reusable functions live in `src/data/preparation.py`; the same source is embedded in notebook 01 for a single-file Kaggle upload. Helper changes must be synchronized with that embedded cell. NB02 and NB03 have completed Kaggle runs documented in `reports/report_draft.md`.
+The canonical reusable functions live in `src/data/preparation.py`; the same source is embedded in notebook 01 for a single-file Kaggle upload. Helper changes must be synchronized with that embedded cell. NB02 and NB03 have completed Kaggle runs documented in `reports/final_report.md`.
 
 ## Validation
 

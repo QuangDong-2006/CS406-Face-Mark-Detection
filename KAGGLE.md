@@ -11,7 +11,6 @@ Trên máy mới, chạy `python -m pip install kaggle==2.2.5 nbformat`. Tại [
 Mặc định chỉ theo dõi trạng thái và log. Output giữ trên Kaggle. Chỉ khi có yêu cầu tải, thêm `--download` vào lệnh chạy hoặc dùng `--resume ID --download` cho phiên đã hoàn tất. Cờ `--archive` chỉ chọn cách tải, không tự bật tải. Các ví dụ NB01 dưới đây dành cho bản cũ.
 
 ```powershell
-python scripts/run_kaggle.py --notebook scripts/smoke/cpu_smoke.ipynb
 python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb --dry-run
 python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb
 python scripts/run_kaggle.py --notebook notebooks/01_data_preparation_v2.ipynb --status
