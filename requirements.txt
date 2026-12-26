@@ -1,4 +1,4 @@
-ultralytics
+ultralytics==8.4.40
 torch
 torchvision
 opencv-python
@@ -9,7 +9,9 @@ seaborn
 Pillow
 scikit-learn
 PyYAML
+requests
 tqdm
 jupyter
+nbformat>=5.10,<6
 ipykernel
-streamlit
+streamlit==1.57.0

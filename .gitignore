@@ -37,6 +37,7 @@
 /results/**/*.zip
 /results/**/*.tar
 /results/**/*.tar.gz
+/output/*.zip
 
 # Python caches and build products.
 __pycache__/
